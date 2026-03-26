@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-foundation: gray;
+    --bg-roof: brown;
+    --bg-window: blue;
+    --bg-window-frame: black;
+    --bg-chimney: red;
+    --bg-door: gray;
+    --bg-door-handle: black;
+    --bg-facade: lightgray;
+
+    /*--debug-color: purple;*/
+
+    --size-block: 100px;
+
+    --width-door: 100px;
+    --height-door: 150px;
+
+    --size-window: 100px;
+    --size-frame: 5px;
+
+    --width-chimney: 50px;
+    --height-chimney: 100px;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+}
+
+.house {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+}
+
+.center-x {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.group-row {
+    display: flex;
+    flex-direction: row;
+    width: fit-content;
+    height: fit-content;
+}
+
+.block {
+    width: var(--size-block);
+    height: var(--size-block);
+    border: 1px solid var(--debug-color);
+}
+
+.transparent {
+    background-color: transparent;
+    border: none;
+}
+
+.roof {
+    background-color: var(--bg-roof);
+}
+
+.roof-left {
+    border-right: 1px solid var(--bg-roof);
+    border-bottom: 1px solid var(--bg-roof);
+}
+.roof-right {
+    border-left: 1px solid var(--bg-roof);
+    border-bottom: 1px solid var(--bg-roof);
+}
+
+.roof-left::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: var(--size-block) solid transparent;
+    border-bottom: var(--size-block) solid var(--bg-roof);
+}
+
+.roof-right::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-right: var(--size-block) solid transparent;
+    border-bottom: var(--size-block) solid var(--bg-roof);
+}
+
+.foundation > .block {
+    background-color: var(--bg-foundation);
+}
+
+.chimney {
+    background-color: var(--bg-chimney);
+}
+
+.door {
+    width: var(--width-door);
+    height: var(--height-door);
+    background-color: var(--bg-door);
+    position: absolute;
+    bottom: calc(2 * var(--size-block));
+}
+
+.door::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background-color: var(--bg-door-handle);
+    position: absolute;
+    top: 50%;
+    left: 65%;
+    transform: translate(0, -50%);
+}
+
+.window {
+    width: var(--size-window);
+    height: var(--size-window);
+    position: absolute;
+    top: 25%;
+    background-color: var(--bg-window);
+    border: var(--size-frame) solid var(--bg-window-frame);
+    border-radius: 100%;
+}
+
+.window::before {
+    content: "";
+    width: var(--size-frame);
+    height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--bg-window-frame);
+}
+
+.window::after {
+    content: "";
+    height: var(--size-frame);
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--bg-window-frame);
+}
+
+.chimney {
+    width: var(--width-chimney);
+    height: var(--height-chimney);
+    background-color: var(--bg-chimney);
+    position: absolute;
+    bottom: calc(5 * var(--size-block));
+    left: calc(3 * var(--size-block)) !important;
+}
+
+.facade {
+    background-color: var(--bg-facade);
+}
