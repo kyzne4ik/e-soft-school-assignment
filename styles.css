@@ -5,16 +5,14 @@
 }
 
 :root {
-    --bg-foundation: gray;
-    --bg-roof: brown;
-    --bg-window: blue;
-    --bg-window-frame: black;
-    --bg-chimney: red;
-    --bg-door: gray;
-    --bg-door-handle: black;
-    --bg-facade: lightgray;
-
-    /*--debug-color: purple;*/
+    --bg-foundation: #5d5043;
+    --bg-roof: #a52a2a;
+    --bg-window: #87ceeb;
+    --bg-window-frame: #ffffff;
+    --bg-chimney: #b22222;
+    --bg-door: #8b4513;
+    --bg-door-handle: #ffd700;
+    --bg-facade: #f5f5dc;
 
     --size-block: 100px;
 
@@ -25,7 +23,7 @@
     --size-frame: 5px;
 
     --width-chimney: 50px;
-    --height-chimney: 100px;
+    --height-chimney: 200px;
 }
 
 body {
@@ -57,7 +55,6 @@ body {
 .block {
     width: var(--size-block);
     height: var(--size-block);
-    border: 1px solid var(--debug-color);
 }
 
 .transparent {
@@ -127,7 +124,7 @@ body {
     width: var(--size-window);
     height: var(--size-window);
     position: absolute;
-    top: 25%;
+    bottom: calc(5 * var(--size-block) + 20px);
     background-color: var(--bg-window);
     border: var(--size-frame) solid var(--bg-window-frame);
     border-radius: 100%;
@@ -156,12 +153,13 @@ body {
 }
 
 .chimney {
+    z-index: -1;
     width: var(--width-chimney);
     height: var(--height-chimney);
     background-color: var(--bg-chimney);
     position: absolute;
     bottom: calc(5 * var(--size-block));
-    left: calc(3 * var(--size-block)) !important;
+    left: calc(3 * var(--size-block));
 }
 
 .facade {
